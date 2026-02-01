@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffe6f2, #fff9d6);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    padding: 30px;
+    color: #444;
+    overflow-x: hidden;
+}
+
+/* Text styling */
+h1 {
+    color: #ff6fae;
+    font-size: 2.8em;
+}
+
+p {
+    font-size: 1.3em;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* Images */
+img {
+    width: 220px;
+    border-radius: 20px;
+    margin: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background-color: #ff6fae;
+    color: white;
+}
+
+#noBtn {
+    background-color: #ccc;
+    position: absolute;
+}
+
+/* Message after YES */
+#loveMsg {
+    display: none;
+    font-size: 1.6em;
+    color: #ff3d8b;
+    margin-top: 30px;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        bottom: 0;
+        opacity: 1;
+    }
+    100% {
+        bottom: 100%;
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 AUTOPLAY MUSIC (NO BUTTON) -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h1> Mo pyala Dhana..mo Tukuluu..mo Gudulu.. mo Dudun 🥺💞</h1>
+
+<p>
+From silly jokes to deep conversations,  
+you slowly became my <b>favourite person</b>.  
+Life feels warmer, happier, and cuter with you in it 🌸
+</p>
+
+<!-- 📸 PHOTOS -->
+<img src="photo1.jpg" alt="Us">
+<img src="photo2.jpg" alt="Us">
+
+<h1>So I have a tiny question 👉👈</h1>
+<h1>Will you be mine forever? 💍💖</h1>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">YESSS 🥰</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<!-- 💖 MESSAGE AFTER YES -->
+<div id="loveMsg">
+    YAYYYY 😭💗💗💗 <br>
+    You just made my heart the happiest. <br>
+    I choose you. Always. 🌈 Mu janithili hn hin kahibu… ta chhada kichi option hin nahin
+</div>
+
+<script>
+/* WHAT HAPPENS WHEN HE CLICKS YES */
+function sayYes() {
+    // Show the love message
+    document.getElementById("loveMsg").style.display = "block";
+
+    // Create floating hearts animation
+    createHearts();
+}
+
+/* NO button runs away */
+function moveNo() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+    let noBtn = document.getElementById("noBtn");
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* Floating hearts creation */
+function createHearts() {
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+</html>
